@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Weather in {{ location.city }}, {{ location.country }}{% endblock %}
+
+{% block body %}
+  <main>
+    <h1>Weather in {{ location.city }}, {{ location.country }}</h1>
+
+    <ul>
+      {% for m in measurements %}
+        <li>
+          {{ m.date|date('Y-MM-dd') }}:
+          {{ m.temperature }}°C,
+          hum: {{ m.humidity }}%,
+          p: {{ m.pressure }} hPa,
+          wind: {{ m.windspeed }} m/s
+          {# jeśli kolumna kierunku ma nazwę "string": #}
+          {# , dir: {{ m.string }} #}
+        </li>
+      {% else %}
+        <li>Brak pomiarów dla tej lokalizacji.</li>
+      {% endfor %}
+    </ul>
+  </main>
+{% endblock %}
