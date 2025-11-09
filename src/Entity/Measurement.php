@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\MeasurementRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\Location;
 
 #[ORM\Entity(repositoryClass: MeasurementRepository::class)]
 class Measurement
@@ -34,7 +35,7 @@ class Measurement
 
     #[ORM\ManyToOne(inversedBy: 'measurements')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?location $location = null;
+    private ?Location $location = null;
 
     public function getId(): ?int
     {
@@ -46,7 +47,7 @@ class Measurement
         return $this->date;
     }
 
-    public function setDate(\DateTime $date): static
+    public function setDate(?\DateTime $date): static
     {
         $this->date = $date;
 
@@ -58,7 +59,7 @@ class Measurement
         return $this->temperature;
     }
 
-    public function setTemperature(string $temperature): static
+    public function setTemperature(?string $temperature): static
     {
         $this->temperature = $temperature;
 
@@ -70,7 +71,7 @@ class Measurement
         return $this->humidity;
     }
 
-    public function setHumidity(int $humidity): static
+    public function setHumidity(?int $humidity): static
     {
         $this->humidity = $humidity;
 
@@ -82,7 +83,7 @@ class Measurement
         return $this->pressure;
     }
 
-    public function setPressure(int $pressure): static
+    public function setPressure(?int $pressure): static
     {
         $this->pressure = $pressure;
 
@@ -94,7 +95,7 @@ class Measurement
         return $this->windspeed;
     }
 
-    public function setWindspeed(string $windspeed): static
+    public function setWindspeed(?string $windspeed): static
     {
         $this->windspeed = $windspeed;
 
@@ -106,19 +107,19 @@ class Measurement
         return $this->string;
     }
 
-    public function setString(string $string): static
+    public function setString(?string $string): static
     {
         $this->string = $string;
 
         return $this;
     }
 
-    public function getLocation(): ?location
+    public function getLocation(): ?Location
     {
         return $this->location;
     }
 
-    public function setLocation(?location $location): static
+    public function setLocation(?Location $location): static
     {
         $this->location = $location;
 

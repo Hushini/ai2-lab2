@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Measurements{% endblock %}
+
+{% block body %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 m-0">Measurements</h1>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="{{ path('app_location_index') }}">Back to locations</a>
+      <a class="btn btn-primary" href="{{ path('app_measurement_new') }}">New measurement</a>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Temp (°C)</th>
+          <th>Humidity (%)</th>
+          <th>Pressure (hPa)</th>
+          <th>Wind (km/h)</th>
+          <th>Direction</th>
+          <th>Location</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for m in measurements %}
+        <tr>
+          <td>{{ m.id }}</td>
+          <td>{{ m.date|date('Y-MM-dd') }}</td>
+          <td>{{ m.temperature }}</td>
+          <td>{{ m.humidity }}</td>
+          <td>{{ m.pressure }}</td>
+          <td>{{ m.windspeed }}</td>
+          <td>{{ attribute(m, 'windDirection') is defined ? m.windDirection : m.string }}</td>
+          <td>{{ m.location ? m.location.city : '' }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_measurement_show', {id: m.id}) }}">show</a>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_measurement_edit', {id: m.id}) }}">edit</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="9" class="text-center text-muted">No measurements found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

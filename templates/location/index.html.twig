@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Locations{% endblock %}
+
+{% block body %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 m-0">Locations</h1>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="{{ path('app_measurement_index') }}">See measurements</a>
+      <a class="btn btn-primary" href="{{ path('app_location_new') }}">New location</a>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>City</th>
+          <th>Voivodeship</th>
+          <th>Country</th>
+          <th>Latitude</th>
+          <th>Longitude</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for location in locations %}
+        <tr>
+          <td>{{ location.id }}</td>
+          <td>{{ location.city }}</td>
+          <td>{{ location.wojewodztwoName }}</td>
+          <td>{{ location.country }}</td>
+          <td>{{ location.latitude }}</td>
+          <td>{{ location.longitude }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_location_show', {id: location.id}) }}">show</a>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_location_edit', {id: location.id}) }}">edit</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-center text-muted">No locations found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

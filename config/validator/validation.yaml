@@ -1,0 +1,27 @@
+App\Entity\Location:
+  properties:
+    city:
+      - NotBlank: { message: 'City cannot be blank.' }
+      - Length: { max: 255 }
+    country:
+      - NotBlank: { message: 'Country cannot be blank.' }
+    latitude:
+      - NotBlank: { message: 'Latitude is required.' }
+      - Range: { min: -90, max: 90, notInRangeMessage: 'Value must be between -90 and 90.' }
+    longitude:
+      - NotBlank: { message: 'Longitude is required.' }
+      - Range: { min: -180, max: 180, notInRangeMessage: 'Value must be between -180 and 180.' }
+
+App\Entity\Measurement:
+  properties:
+    date:
+      - NotBlank: { message: 'Date cannot be empty.' }
+    temperature:
+      - NotBlank: { message: 'Temperature is required.' }
+      - Range: { min: -60, max: 60, notInRangeMessage: 'Temperature must be between -60 and 60.' }
+    humidity:
+      - Range: { min: 0, max: 100, notInRangeMessage: 'Humidity must be between 0 and 100.' }
+    pressure:
+      - Range: { min: 800, max: 1100, notInRangeMessage: 'Pressure must be between 800 and 1100.' }
+    location:
+      - NotBlank: { message: 'Location must be selected.' }

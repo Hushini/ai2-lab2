@@ -19,7 +19,7 @@ class Location
     #[ORM\Column(length: 255)]
     private ?string $city = null;
 
-    #[ORM\Column(length: 2)]
+    #[ORM\Column(length: 255)]
     private ?string $country = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 7)]
@@ -55,7 +55,7 @@ class Location
         return $this->city;
     }
 
-    public function setCity(string $city): static
+    public function setCity(?string $city): static
     {
         $this->city = $city;
 
@@ -67,7 +67,7 @@ class Location
         return $this->country;
     }
 
-    public function setCountry(string $country): static
+    public function setCountry(?string $country): static
     {
         $this->country = $country;
 
@@ -79,7 +79,7 @@ class Location
         return $this->latitude;
     }
 
-    public function setLatitude(string $latitude): static
+    public function setLatitude(?string $latitude): static
     {
         $this->latitude = $latitude;
 
@@ -91,7 +91,7 @@ class Location
         return $this->longitude;
     }
 
-    public function setLongitude(string $longitude): static
+    public function setLongitude(?string $longitude): static
     {
         $this->longitude = $longitude;
 
@@ -103,7 +103,7 @@ class Location
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(?string $name): static
     {
         $this->name = $name;
 
@@ -115,7 +115,7 @@ class Location
         return $this->wojewodztwo_name;
     }
 
-    public function setWojewodztwoName(string $wojewodztwo_name): static
+    public function setWojewodztwoName(?string $wojewodztwo_name): static
     {
         $this->wojewodztwo_name = $wojewodztwo_name;
 
