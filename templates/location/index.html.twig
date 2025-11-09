@@ -7,7 +7,10 @@
     <h1 class="h3 m-0">Locations</h1>
     <div class="d-flex gap-2">
       <a class="btn btn-outline-secondary" href="{{ path('app_measurement_index') }}">See measurements</a>
+      
+      {% if is_granted('ROLE_LOCATION_NEW') %}
       <a class="btn btn-primary" href="{{ path('app_location_new') }}">New location</a>
+      {% endif %}
     </div>
   </div>
 
@@ -34,8 +37,13 @@
           <td>{{ location.latitude }}</td>
           <td>{{ location.longitude }}</td>
           <td class="text-end">
+            {% if is_granted('ROLE_LOCATION_SHOW') %}
             <a class="btn btn-sm btn-outline-primary" href="{{ path('app_location_show', {id: location.id}) }}">show</a>
+            {% endif %}
+            
+            {% if is_granted('ROLE_LOCATION_EDIT') %}
             <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_location_edit', {id: location.id}) }}">edit</a>
+            {% endif %}
           </td>
         </tr>
       {% else %}

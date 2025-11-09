@@ -7,7 +7,10 @@
     <h1 class="h3 m-0">Measurements</h1>
     <div class="d-flex gap-2">
       <a class="btn btn-outline-secondary" href="{{ path('app_location_index') }}">Back to locations</a>
+
+      {% if is_granted('ROLE_MEASUREMENT_NEW') %}
       <a class="btn btn-primary" href="{{ path('app_measurement_new') }}">New measurement</a>
+      {% endif %}
     </div>
   </div>
 
@@ -38,8 +41,13 @@
           <td>{{ attribute(m, 'windDirection') is defined ? m.windDirection : m.string }}</td>
           <td>{{ m.location ? m.location.city : '' }}</td>
           <td class="text-end">
+            {% if is_granted('ROLE_MEASUREMENT_SHOW') %}
             <a class="btn btn-sm btn-outline-primary" href="{{ path('app_measurement_show', {id: m.id}) }}">show</a>
+            {% endif %}
+            
+            {% if is_granted('ROLE_MEASUREMENT_EDIT') %}
             <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_measurement_edit', {id: m.id}) }}">edit</a>
+            {% endif %}
           </td>
         </tr>
       {% else %}
